@@ -1,4 +1,4 @@
-name: Build Jarvis 2
+name: Build Jarvis
 on: [push, workflow_dispatch]
 permissions:
   contents: write
@@ -11,11 +11,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - run: unzip -o JarvisAndroid.zip
+      - run: for f in *.zip; do unzip -o "$f"; done
       - run: cd JarvisAndroid && gradle assembleDebug --no-daemon
       - env:
           GH_TOKEN: ${{ github.token }}
